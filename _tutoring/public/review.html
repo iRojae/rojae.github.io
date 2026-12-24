@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutoring requests | Rojae Mighty</title>
+<link rel="stylesheet" href="base.css">
+<style>
+main{margin:auto;padding:6vw;max-width:920px}h1{color:#06293d;font-weight:400}
+button,input,a{font:16px system-ui;display:inline-block;border-radius:12px;padding:12px;margin:8px 6px 8px 0;max-width:100%}
+input{border:1px solid #b4c7ce}button,a{color:white;background:#006e79;border:0;text-decoration:none;cursor:pointer}
+.card{margin:20px 0;overflow-wrap:anywhere}.card:hover{transform:none}.card p{white-space:pre-line;margin:8px 0}#message{color:#803d24}
+</style></head><body><main>
+<h1>Tutoring requests</h1><p>All times are in New York. Check travel and availability before approving. Agree on travel fees, payment and meeting details before approval. When email is enabled, approving or declining emails the family. For online bookings, check the Google Meet status after approval.</p>
+<form><label>Private review key<br><input type="password" autocomplete="off" required></label><button>Load requests</button><button type="reset">Lock</button></form>
+<p role="status" id="message"></p><div id="list"></div>
+</main><script>
+const form=document.querySelector('form'),secret=form.querySelector('input');
+const list=document.querySelector('#list'),msg=document.querySelector('#message');
+let revision=0;
+form.onreset=()=>{revision++;list.replaceChildren();msg.textContent=''};
+window.addEventListener('pagehide',()=>form.reset());
+async function refresh(change){
+  const current=++revision;
+  const headers={Authorization:'Bearer '+secret.value,'Content-Type':'application/json'};
+  list.replaceChildren();msg.textContent='Loading…';
+  try{
+    if(change){
+      const saved=await fetch('/api/review',{method:'POST',headers,body:JSON.stringify(change)});
+      if(!saved.ok)throw Error(saved.status===409?'Conflict or request already resolved. Reload to check.':'Unable to update. Reload to check.');
+    }
+    const response=await fetch('/api/review',{headers,cache:'no-store'});
+    if(!response.ok)throw Error('Check your key and the booking configuration.');
+    const rows=await response.json();
+    if(current!==revision)return;
+    msg.textContent=rows.length?'':'No upcoming requests.';
+    for(const r of rows){
+      const card=document.createElement('article');card.className='card';
+      function add(tag,text){const el=document.createElement(tag);el.textContent=text;card.append(el);return el}
+      add('h3',r.day+' · '+r.start+' ET · '+r.minutes+' min · '+r.status);
+      add('p',[r.kind==='lesson'?'Tutoring':'Consultation',r.subject,r.place,r.town].filter(Boolean).join(' · '));
+      add('p',r.goal);add('p',r.contact+' · '+r.email);
+      if(r.place==='Online'&&r.status==='approved'){
+        add('p',r.meetLink?'Google Meet · '+r.meetLink:'Check your calendar and send a link manually if needed.');
+      }
+      if(r.mail){
+        const outcomes=JSON.parse(r.mail);
+        const events=['notification','receipt'];
+        if(r.status!=='pending')events.push(r.status);
+        const labels={notification:'Tutor alert',receipt:'Acknowledgment',approved:'Confirmation',declined:'Decline'};
+        add('p',events.map(e=>labels[e]+' · '+(outcomes[e]==='accepted'?'Accepted by provider':'Check manually')).join('\n'));
+      }else add('p','Automatic email off. Reply manually.');
+      if(r.status==='pending'){
+        for(const status of ['approved','declined'])add('button',status==='approved'?'Approve':'Decline').onclick=()=>{
+          if(confirm('Mark this request as '+status+'?'+(r.mail?' This will email the family.':'')+(status==='approved'&&r.place==='Online'&&'meetLink' in r?' This will request a Google Meet invitation.':'')))refresh({id:r.id,status});
+        };
+      }
+      add('a','Reply by email').href='mailto:'+encodeURIComponent(r.email).replace('%40','@')+'?subject='+encodeURIComponent('Tutoring with Rojae Mighty · '+r.day+' at '+r.start+' ET');
+      list.append(card);
+    }
+  }catch(error){if(current===revision)msg.textContent=error.message}
+}
+form.onsubmit=e=>{e.preventDefault();refresh()};
+</script></body></html>

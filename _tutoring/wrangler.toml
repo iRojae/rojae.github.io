@@ -1,0 +1,27 @@
+# Cloudflare Pages project root: _tutoring
+name = "rojae-tutoring"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-01-01"
+
+# Local development and Git preview builds use an isolated database.
+[vars]
+PREVIEW = "true"
+EMAIL_MODE = "preview"
+MEET_MODE = "preview"
+
+[[d1_databases]]
+binding = "BOOKINGS"
+database_name = "rojae-tutoring-preview"
+database_id = "1c9efe6b-ee56-4c03-8432-2a26a9ed06cc"
+
+# Keep submissions disabled until the production launch.
+# REVIEW_KEY belongs only in Cloudflare's encrypted production secrets.
+[env.production.vars]
+PREVIEW = "true"
+EMAIL_MODE = "preview"
+MEET_MODE = "preview"
+
+[[env.production.d1_databases]]
+binding = "BOOKINGS"
+database_name = "rojae-tutoring-bookings"
+database_id = "9c31adf7-b453-4ed3-ac0c-7e54503a4ba4"

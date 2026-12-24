@@ -1,0 +1,10 @@
+{
+  "name": "rojae-tutoring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node check.mjs && node demo/check.mjs && node demo/email-check.mjs && node demo/meet-check.mjs",
+    "preview": "node preview.mjs",
+    "preview:cloudflare": "npx --yes wrangler@4.177.0 d1 execute BOOKINGS --local --file=schema.sql && npx --yes wrangler@4.177.0 pages dev --ip 127.0.0.1"
+  }
+}
