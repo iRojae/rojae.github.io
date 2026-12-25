@@ -44,12 +44,21 @@
       scroll-behavior: smooth;
     }
 
+    :root {
+      --about-navy: #06293d;
+      --about-navy-rgb: 6 41 61;
+    }
+
     body {
       font-family: "Produkt", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
       font-weight: 400;
       background: #e7f0f3;
       color: #102033;
       line-height: 1.6;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
     }
 
     nav {
@@ -177,9 +186,9 @@
       background: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(231, 240, 243, 0.16) 30%,
-        rgba(231, 240, 243, 0.72) 72%,
-        #e7f0f3 100%
+        rgb(var(--about-navy-rgb) / 0.16) 30%,
+        rgb(var(--about-navy-rgb) / 0.72) 72%,
+        var(--about-navy) 100%
       );
     }
 
@@ -222,6 +231,21 @@
       font-size: 18px;
       color: rgba(255, 255, 255, 0.9);
       max-width: 750px;
+    }
+
+    .hero-card .hero-publication {
+      margin-top: 14px;
+      font-size: clamp(12px, 1.6vw, 15px);
+    }
+
+    .hero-publication a {
+      color: #8ef3ef;
+      text-underline-offset: 3px;
+    }
+
+    .hero-publication a:hover,
+    .hero-publication a:focus-visible {
+      color: #ffffff;
     }
 
     .hero-portrait-link {
@@ -277,9 +301,13 @@
       padding: 90px 8%;
     }
 
+    .section-title,
+    .footer-contact-copy h2 {
+      font-weight: 400;
+    }
+
     .section-title {
       font-size: 36px;
-      font-weight: 200;
       letter-spacing: 0.02em;
       color: #06293d;
       margin-bottom: 20px;
@@ -333,7 +361,13 @@
     }
 
     #about {
+      padding-top: 52px;
       padding-bottom: 45px;
+      background: var(--about-navy);
+    }
+
+    #about .section-title {
+      color: #ffffff;
     }
 
     #awards {
@@ -404,9 +438,9 @@
       pointer-events: none;
       background: linear-gradient(
         180deg,
-        #e7f0f3 0%,
-        rgba(231, 240, 243, 0.92) 2%,
-        rgba(231, 240, 243, 0.4) 7%,
+        var(--about-navy) 0%,
+        rgb(var(--about-navy-rgb) / 0.92) 2%,
+        rgb(var(--about-navy-rgb) / 0.4) 7%,
         transparent 13%,
         transparent 87%,
         rgba(238, 244, 243, 0.4) 93%,
@@ -546,7 +580,6 @@
     .projects-section .section-title {
       color: #ffffff;
       margin-bottom: 12px;
-      font-weight: 200;
       text-shadow: none;
     }
 
@@ -593,6 +626,10 @@
     .projects-grid .card {
       height: 100%;
       cursor: pointer;
+    }
+
+    #about .card,
+    .projects-grid .card {
       background: rgba(3, 31, 46, 0.74);
       border-color: rgba(255, 255, 255, 0.14);
       box-shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
@@ -600,14 +637,17 @@
       -webkit-backdrop-filter: blur(16px) saturate(125%);
     }
 
+    #about .card:hover,
     .projects-grid .card:hover {
       background: rgba(3, 31, 46, 0.86);
     }
 
+    #about .card h3,
     .projects-grid .card h3 {
       color: #8ef3ef;
     }
 
+    #about .card p,
     .projects-grid .card p {
       color: rgba(255, 255, 255, 0.88);
     }
@@ -745,7 +785,6 @@
 
     .math-symbol {
       color: #007f8f;
-      font-family: "Cambria Math", Cambria, "Times New Roman", serif;
     }
 
     .project-link {
@@ -1061,7 +1100,6 @@
       margin-bottom: 8px;
       color: #ffffff;
       font-size: clamp(27px, 3vw, 36px);
-      font-weight: 200;
     }
 
     .footer-contact-copy p {
@@ -1072,7 +1110,7 @@
 
     .footer-contact-links {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
 
@@ -1249,6 +1287,7 @@
       }
 
       #about {
+        padding-top: 28px;
         padding-bottom: 34px;
       }
 
@@ -1296,6 +1335,7 @@
         gap: 8px;
       }
 
+      #about .card,
       .projects-grid .card {
         padding: 12px;
         background: rgba(3, 31, 46, 0.8);
@@ -1412,7 +1452,7 @@
       }
 
       .footer-contact-links {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 4px;
       }
 
@@ -1493,6 +1533,48 @@
       }
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes hero-arrival {
+        from { opacity: 0; translate: 0 16px; }
+        to { opacity: 1; translate: 0 0; }
+      }
+
+      .hero-content > * {
+        animation: hero-arrival 580ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+
+      .hero-content h3 { animation-delay: 60ms; }
+      .hero-content p { animation-delay: 110ms; }
+      .hero-content .buttons { animation-delay: 160ms; }
+      .hero-content .hero-publication { animation-delay: 200ms; }
+      .hero-portrait {
+        animation: hero-arrival 660ms 80ms cubic-bezier(.22, 1, .36, 1) both;
+      }
+
+      @media (hover: hover) {
+        .hero-portrait,
+        .photo-card img {
+          transition: scale 420ms cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .hero-portrait-link:hover .hero-portrait { scale: 1.025; }
+        .photo-card:hover img { scale: 1.045; }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .card:hover,
+      .slide:hover,
+      .btn:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 
@@ -1510,6 +1592,7 @@
       <a href="#projects">Projects</a>
       <a href="#awards">Awards</a>
       <a href="#photos">Photos</a>
+      <a href="https://tutoring.rojaemighty.com/">Tutoring</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -1518,20 +1601,17 @@
     <div class="hero-card">
       <div class="hero-content">
         <h1>Rojae Mighty</h1>
-        <h3>Physics Researcher | Machine Learning &amp; Quantitative Modeling</h3>
-      <p>
-        Nuclear and high-energy physics undergraduate researcher focused on low-x QCD, diffraction,
-        gluon saturation, and dark-boson searches at the Electron-Ion Collider. Uses Python,
-        C++/ROOT, machine learning, and reproducible simulations to study particle collisions,
-        while also developing gamma-ray-burst mission science for ѰSat through NASA Space Grant
-        and exploring quantitative modeling in finance.
-      </p>
+        <h3>Stony Brook physics undergraduate researching the Electron–Ion Collider</h3>
+        <p>
+          I use simulations and machine learning to study what particle collisions can reveal about
+          nuclear matter and how we might search for new particles at the Electron–Ion Collider.
+        </p>
 
         <div class="buttons">
-          <a class="btn" href="#projects">Projects</a>
-          <a class="btn secondary" href="#awards">Awards</a>
+          <a class="btn" href="#projects">View research</a>
           <a class="btn secondary" href="CVs/master/Rojae_Mighty_CV.pdf" target="_blank" aria-label="Download Rojae Mighty CV as a PDF">Download CV</a>
         </div>
+        <p class="hero-publication"><a href="https://doi.org/10.3390/particles9040105" target="_blank" rel="noopener noreferrer">Read my published dark boson paper in <em>Particles</em> ↗</a></p>
       </div>
       <a class="hero-portrait-link" href="https://www.stonybrook.edu/commcms/cas/about/_profiles/mighty.php" target="_blank" rel="noopener noreferrer" aria-label="View Rojae Mighty's Stony Brook University profile">
         <img class="hero-portrait" src="images/rojae-mighty-portrait.png" alt="Portrait of physicist and undergraduate researcher Rojae Mighty">
@@ -1544,31 +1624,23 @@
 
     <div class="grid">
       <div class="card">
-        <h3>Academic Focus</h3>
+        <h3>Education</h3>
+        <p>B.S. in Physics, Stony Brook University, expected May 2027</p>
+      </div>
+
+      <div class="card">
+        <h3>Research Methods</h3>
         <p>
-          B.S. Physics candidate at Stony Brook University, expected May 2027.
-          His academic work centers on the future Electron-Ion Collider, which will probe
-          the structure of protons and nuclei through the quarks and gluons that make them up.
-          His work helps build expectations for what the EIC should measure and how those
-          measurements may appear.
+          I use C++/ROOT and Python to simulate particle collisions and compare how well different
+          methods distinguish a potential signal from background.
         </p>
       </div>
 
       <div class="card">
-        <h3>Computational Skills</h3>
+        <h3>What I’m Exploring</h3>
         <p>
-          Uses C++, ROOT, Python, Unix/Linux, numerical simulations, Monte Carlo event
-          generators, and data analysis workflows for physics research.
-        </p>
-      </div>
-
-      <div class="card">
-        <h3>Career Goals</h3>
-        <p>
-          Interested in paths that apply rigorous analytical methods to complex systems,
-          including graduate research in nuclear physics and quantitative finance. Across
-          both fields, his focus is on computational modeling, data analysis, and careful
-          reasoning under uncertainty.
+          I’m interested in graduate research in nuclear physics. I’m also exploring quantitative
+          modeling through my market microstructure forecasting project.
         </p>
       </div>
     </div>
@@ -1616,18 +1688,18 @@
         <div class="card">
           <h3>Invisible Dark Boson Search with ML</h3>
           <p>
-            Developed a weighted C++/ROOT simulation across 22 model scenarios and reproduced
-            published benchmarks within 0.4-2.4%. Across 60 independently seeded comparisons,
-            boosted decision trees improved sensitivity by 1.21-1.36%, equivalent to a 2.5-2.8%
-            gain in detection significance or about 5% less required data, and outperformed the
-            benchmark in 20/20 high-mass tests. Detector-level validation is the next step.
+            Published in <em>Particles</em> with Ankush Reddy Kanuganti. We compared optimized cuts,
+            likelihood selection, and boosted decision trees in simulations of invisible dark boson
+            production at the Electron–Ion Collider. At a boson mass of 10 GeV, adding nuclear
+            momentum transfer improved projected signal significance by about 31–39% across the
+            three methods.
           </p>
           <span class="tag">Machine Learning</span>
           <span class="tag">Dark Bosons</span>
           <span class="tag">EIC</span>
           <span class="tag">C++/ROOT</span>
           <br>
-          <a class="project-link" href="https://arxiv.org/abs/2609.22484" target="_blank" rel="noopener noreferrer" aria-label="Read Machine Learning for Invisible Dark Boson Searches at the Electron-Ion Collider on arXiv">Read the arXiv paper →</a>
+          <a class="project-link" href="https://doi.org/10.3390/particles9040105" target="_blank" rel="noopener noreferrer" aria-label="Read Nuclear Momentum Transfer in Invisible-Dark-Boson Searches at the Electron–Ion Collider in Particles">Read the journal article →</a>
         </div>
 
         <div class="card">
@@ -1760,6 +1832,11 @@
       </div>
 
       <div class="photo-card">
+        <img src="images/rojae-mighty-diffraction.gif" width="800" height="525" loading="lazy" decoding="async" alt="Rojae Mighty presenting a geometric scaling slide to an audience">
+        <div class="caption">Presenting at Low-x and Diffraction 2026</div>
+      </div>
+
+      <div class="photo-card">
         <img src="images/rojae-mighty-stony-brook-physics-colloquium.jpeg" width="5712" height="4284" alt="Rojae Mighty speaking at the Stony Brook Physics Colloquium">
         <div class="caption">Speaking at Stony Brook Physics Colloquium</div>
       </div>
@@ -1772,6 +1849,11 @@
       <div class="photo-card">
         <img src="images/rojae-mighty-admitted-seawolves-day.jpeg" width="4000" height="1848" alt="Rojae Mighty serving as an Admitted Seawolves Day panelist">
         <div class="caption">Admitted Seawolves Day Panelist</div>
+      </div>
+
+      <div class="photo-card">
+        <img src="images/rojae-mighty-homecoming.jpeg" width="800" height="600" loading="lazy" decoding="async" alt="Rojae Mighty and other guests on stage at a Stony Brook College of Arts and Sciences celebration">
+        <div class="caption">Stony Brook Homecoming 2026</div>
       </div>
 
       <div class="photo-card">
@@ -1808,6 +1890,10 @@
         <a class="footer-contact-link" href="https://github.com/iRojae" target="_blank" rel="noopener noreferrer">
           <span>GitHub</span>
           <strong>github.com/iRojae</strong>
+        </a>
+        <a class="footer-contact-link" href="https://tutoring.rojaemighty.com/">
+          <span>Tutoring</span>
+          <strong>Math &amp; Physics Tutoring</strong>
         </a>
       </div>
     </div>
@@ -2000,7 +2086,7 @@
         navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       });
 
-      navLinks.forEach(link => {
+      nav.querySelectorAll('#nav-links a').forEach(link => {
         link.addEventListener('click', closeMobileNav);
       });
     }
@@ -2326,6 +2412,50 @@
       startProjectVideo();
     }
 
+    if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const hasLeftView = new WeakSet();
+      const activeAnimations = new Map();
+
+      const revealOnReturn = new IntersectionObserver(entries => {
+        let entrances = 0;
+        for (const entry of entries) {
+          const element = entry.target;
+          if (!entry.isIntersecting) {
+            hasLeftView.add(element);
+            activeAnimations.get(element)?.cancel();
+            activeAnimations.delete(element);
+            continue;
+          }
+          if (reducedMotion.matches || entry.intersectionRatio < 0.2 || !hasLeftView.has(element)) {
+            continue;
+          }
+          hasLeftView.delete(element);
+          const animation = element.animate(
+            [{ opacity: 0.65, translate: '0 15px' }, { opacity: 1, translate: '0 0' }],
+            {
+              duration: 560,
+              delay: Math.min(entrances++, 3) * 42,
+              fill: 'backwards',
+              easing: 'cubic-bezier(.22, 1, .36, 1)'
+            }
+          );
+          activeAnimations.set(element, animation);
+          animation.onfinish = () => activeAnimations.delete(element);
+        }
+      }, { threshold: [0, 0.2] });
+
+      document.querySelectorAll(
+        '.hero-content, .hero-portrait-link, section .section-title, .section-subtitle, #about .card, ' +
+        '.projects-grid .card, .awards-grid .slide, .photo-card, .footer-contact-copy, .footer-contact-link'
+      ).forEach(element => revealOnReturn.observe(element));
+
+      reducedMotion.addEventListener('change', event => {
+        if (!event.matches) return;
+        activeAnimations.forEach(animation => animation.cancel());
+        activeAnimations.clear();
+      });
+    }
   </script>
 
 </body>
