@@ -1543,6 +1543,15 @@
         animation: hero-arrival 580ms cubic-bezier(.22, 1, .36, 1) both;
       }
 
+      @keyframes section-arrival {
+        from { translate: 0 8px; }
+        to { translate: 0 0; }
+      }
+
+      .section-arrived {
+        animation: section-arrival 420ms cubic-bezier(.22, 1, .36, 1);
+      }
+
       .hero-content h3 { animation-delay: 60ms; }
       .hero-content p { animation-delay: 110ms; }
       .hero-content .buttons { animation-delay: 160ms; }
@@ -1933,6 +1942,7 @@
     const photoGrid = document.querySelector('.photo-grid');
     const photoCards = Array.from(cards);
     let photoLayoutFrame = 0;
+    let lastGalleryWidth = 0;
     let currentPhotoIndex = 0;
 
     function layoutJustifiedGallery() {
@@ -1940,7 +1950,8 @@
       if (!photoGrid || !photoCards.length) return;
 
       const galleryWidth = photoGrid.clientWidth;
-      if (!galleryWidth) return;
+      if (!galleryWidth || galleryWidth === lastGalleryWidth) return;
+      lastGalleryWidth = galleryWidth;
 
       const gridStyles = window.getComputedStyle(photoGrid);
       const gap = Number.parseFloat(gridStyles.columnGap) || 6;
@@ -2411,49 +2422,22 @@
       startProjectVideo();
     }
 
-    if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function') {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const hasLeftView = new WeakSet();
-      const activeAnimations = new Map();
-
-      const revealOnReturn = new IntersectionObserver(entries => {
-        let entrances = 0;
+    const reduceEntranceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!reduceEntranceMotion.matches && 'IntersectionObserver' in window) {
+      const revealOnEntry = new IntersectionObserver(entries => {
         for (const entry of entries) {
-          const element = entry.target;
-          if (!entry.isIntersecting) {
-            hasLeftView.add(element);
-            activeAnimations.get(element)?.cancel();
-            activeAnimations.delete(element);
-            continue;
+          if (!entry.isIntersecting) continue;
+          revealOnEntry.unobserve(entry.target);
+          if (entry.boundingClientRect.top > window.innerHeight * 0.6) {
+            entry.target.classList.add('section-arrived');
           }
-          if (reducedMotion.matches || entry.intersectionRatio < 0.2 || !hasLeftView.has(element)) {
-            continue;
-          }
-          hasLeftView.delete(element);
-          const animation = element.animate(
-            [{ opacity: 0.65, translate: '0 15px' }, { opacity: 1, translate: '0 0' }],
-            {
-              duration: 560,
-              delay: Math.min(entrances++, 3) * 42,
-              fill: 'backwards',
-              easing: 'cubic-bezier(.22, 1, .36, 1)'
-            }
-          );
-          activeAnimations.set(element, animation);
-          animation.onfinish = () => activeAnimations.delete(element);
         }
-      }, { threshold: [0, 0.2] });
+      }, { threshold: 0.04 });
 
       document.querySelectorAll(
-        '.hero-content, .hero-portrait-link, section .section-title, .section-subtitle, #about .card, ' +
-        '.projects-grid .card, .awards-grid .slide, .photo-card, .footer-contact-copy, .footer-contact-link'
-      ).forEach(element => revealOnReturn.observe(element));
-
-      reducedMotion.addEventListener('change', event => {
-        if (!event.matches) return;
-        activeAnimations.forEach(animation => animation.cancel());
-        activeAnimations.clear();
-      });
+        'section .section-title, #about .card, .projects-grid .card, ' +
+        '.awards-grid .slide, .footer-contact-copy'
+      ).forEach(element => revealOnEntry.observe(element));
     }
   </script>
 
